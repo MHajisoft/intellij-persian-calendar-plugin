@@ -1,0 +1,41 @@
+<idea-plugin>
+    <id>com.example.persiancalendar</id>
+    <name>Persian (Jalali) Calendar</name>
+    <vendor url="https://example.com">Your Name</vendor>
+
+    <description><![CDATA[
+    Shows dates throughout the IDE in the Persian (Jalali/Shamsi) calendar, computed
+    algorithmically and independent of the operating system's date/time or locale settings.
+    <ul>
+      <li>Live Persian date/time in the status bar</li>
+      <li>A "Persian Calendar" tool window with a full navigable month view</li>
+      <li>Inline editor hints showing the Persian equivalent next to Gregorian dates in your code/comments</li>
+      <li>Configurable digit style (Persian/Latin) and date format</li>
+    </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService
+                serviceImplementation="com.example.persiancalendar.settings.PersianCalendarSettings"/>
+
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.example.persiancalendar.settings.PersianCalendarConfigurable"
+                id="com.example.persiancalendar.settings.PersianCalendarConfigurable"
+                displayName="Persian Calendar"/>
+
+        <statusBarWidgetFactory
+                id="PersianDateStatusBarWidget"
+                implementation="com.example.persiancalendar.statusbar.PersianDateStatusBarWidgetFactory"/>
+
+        <toolWindow id="Persian Calendar"
+                    anchor="right"
+                    icon="AllIcons.Actions.Calendar"
+                    factoryClass="com.example.persiancalendar.toolwindow.PersianCalendarToolWindowFactory"/>
+
+        <editorFactoryListener
+                implementation="com.example.persiancalendar.inlay.DateInEditorInlayCollector"/>
+    </extensions>
+</idea-plugin>
